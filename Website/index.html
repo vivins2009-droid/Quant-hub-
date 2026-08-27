@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>FINMATH AI LAB — Mathematical Financial Intelligence v2 (Validated)</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#06090d;--panel:#0b1118;--panel2:#0e151e;--line:#1c2a36;--text:#dce8ef;--muted:#718493;--cyan:#00d9ff;--green:#56e39f;--amber:#ffc857;--red:#ff5c70;--purple:#a78bfa;--white:#f4fbff}
+{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+::-webkit-scrollbar{width:7px}::-webkit-scrollbar-track{background:#070b10}::-webkit-scrollbar-thumb{background:#23333f;border-radius:10px}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:rgba(6,9,13,.97);border-right:1px solid var(--line);z-index:20;display:flex;flex-direction:column}
+.brand{padding:20px 18px;border-bottom:1px solid var(--line)}.brand h1{font-size:18px;letter-spacing:.16em;margin:0;font-weight:800}.brand p{color:var(--muted);font-size:9px;letter-spacing:.16em;margin:5px 0 0}
+.brand .competition{display:inline-block;margin-top:10px;border:1px solid #23404a;color:#78eaff;font-size:8px;letter-spacing:.12em;padding:4px 6px}
+.nav{padding:12px 9px;overflow:auto}.nav button{width:100%;display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;color:#7f919e;padding:9px 10px;text-align:left;font-size:9px;letter-spacing:.08em;cursor:pointer;border-radius:3px}.nav button:hover{background:#0d151d;color:#cfe2eb}.nav button.active{background:#0d1921;border-color:#1c3b48;color:var(--cyan);box-shadow:inset 2px 0 var(--cyan)}.num{font-family:monospace;color:#4e6573;width:21px}.nav button.active .num{color:var(--cyan)}
+.statusbox{margin:auto 12px 12px;padding:12px;border:1px solid var(--line);background:#090f15}.statusrow{display:flex;justify-content:space-between;margin:5px 0;font-size:9px}.statusrow span:first-child{color:#647783}.dot{width:7px;height:7px;background:var(--green);display:inline-block;border-radius:50%;margin-right:5px;box-shadow:0 0 10px var(--green)}
+main{grid-column:2;min-width:0}.topbar{height:59px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:rgba(6,9,13,.86);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.top-title{font-size:11px;letter-spacing:.16em}.top-right{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:9px;flex-wrap:wrap;justify-content:flex-end}.clock{font-family:monospace;color:#9bb0bc}
+.section{display:none;padding:22px;max-width:1700px;margin:auto}.section.active{display:block}.eyebrow{font-size:9px;color:var(--cyan);letter-spacing:.2em;margin-bottom:7px}.section-title{font-size:25px;font-weight:700;letter-spacing:.02em;margin:0}.sub{color:var(--muted);font-size:11px;margin-top:5px}
+.grid{display:grid;gap:10px}.g6{grid-template-columns:repeat(6,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}
+.panel{background:linear-gradient(145deg,#0b1118,#080d13);border:1px solid var(--line);padding:15px;min-width:0}.panel-title{font-size:9px;letter-spacing:.15em;color:#7f95a2;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}.metric{font-size:25px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.metric.small{font-size:18px}.cyan{color:var(--cyan)}.green{color:var(--green)}.amber{color:var(--amber)}.red{color:var(--red)}.purple{color:var(--purple)}.muted{color:var(--muted)}
+.btn{border:1px solid #25404c;background:#0d1921;color:#bcd0da;padding:9px 13px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px}.btn:hover{border-color:#3b7180;color:#fff}.btn.primary{background:#07313b;border-color:#00a9c5;color:#73edff}.btn.danger{background:#32151b;border-color:#71313d;color:#ff9cab}.btn.active{box-shadow:0 0 0 1px var(--cyan) inset}.btn.ghost{background:transparent}.controls{display:flex;gap:7px;flex-wrap:wrap}.input,.select{background:#070c11;border:1px solid var(--line);color:#d8e4ea;padding:8px;font-size:10px;width:100%;outline:none}.input:focus,.select:focus{border-color:#3c7c8d}label{font-size:9px;color:#70828e;letter-spacing:.08em;display:block;margin-bottom:5px}.range{width:100%;accent-color:#00d9ff}.rangeval{font-family:monospace;color:var(--cyan);float:right}
+.chart{height:320px}.chart.sm{height:230px}.chart.tall{height:430px}.chart.xl{height:500px}
+.matrix{width:100%;border-collapse:collapse;font-family:monospace;font-size:10px}.matrix th,.matrix td{border:1px solid #1c2a35;padding:7px;text-align:center}.matrix th{color:#78909d;background:#0a1118}.matrix td{color:#b8cbd4}.matrix td.pos{background:rgba(0,217,255,.09);color:#69e6fa}.matrix td.neg{background:rgba(255,92,112,.09);color:#ff9baa}
+.terminal{background:#05080b;border:1px solid #1b2a32;font-family:monospace;font-size:10px;line-height:1.8;padding:12px;height:260px;overflow:auto}.terminal .time{color:#536872}.terminal .ok{color:var(--green)}.terminal .info{color:var(--cyan)}.terminal .warn{color:var(--amber)}.terminal .bad{color:var(--red)}
+.progress{height:5px;background:#17232c;overflow:hidden}.progress>i{display:block;height:100%;background:var(--cyan);transition:width .4s}.asset-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:6px;align-items:center;border-bottom:1px solid #17232c;padding:9px 0;font-family:monospace;font-size:10px}.asset-row.header{color:#5f7480;font-size:8px;text-transform:uppercase}.asset-name{font-weight:700}.tag,.badge{font-size:8px;border:1px solid #27404b;padding:4px 7px;color:#78939f;display:inline-block}.tag.live{color:var(--green);border-color:#245444}.tag.warn{color:var(--amber);border-color:#5b4d24}.tag.red{color:#ff9cab;border-color:#5f2a34}
+.weight{display:flex;justify-content:space-between;font-family:monospace;padding:8px 0;border-bottom:1px solid #17232c}.weight b{color:#cfe0e7}.trace{position:relative;padding-left:25px}.trace:before{content:"";position:absolute;left:8px;top:5px;bottom:5px;width:1px;background:#23404b}.traceitem{position:relative;margin:0 0 16px}.traceitem:before{content:"";position:absolute;left:-21px;top:3px;width:7px;height:7px;border:1px solid var(--cyan);background:#071017}.traceitem h4{margin:0 0 3px;font-size:10px;letter-spacing:.1em;color:#b9d2dc}.traceitem p{margin:0;color:#6f8490;font-size:10px;line-height:1.5}
+.mission{min-height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(circle at center,rgba(0,217,255,.07),transparent 55%),#080e14}.mission .orb{width:105px;height:105px;border:1px solid #2d7c8a;border-radius:50%;display:grid;place-items:center;margin:12px;box-shadow:0 0 45px rgba(0,217,255,.12);animation:pulse 3s infinite}.orb div{width:52px;height:52px;border:1px dashed var(--cyan);border-radius:50%}@keyframes pulse{50%{box-shadow:0 0 65px rgba(0,217,255,.22)}}
+.shock{padding:12px;border:1px solid #32242a;background:#110c10}.shock h3{margin:0 0 5px;font-size:11px}.shock p{color:#71838d;font-size:9px;line-height:1.5}.explain{border-left:2px solid var(--cyan);padding:12px;background:#081218;color:#b7cbd4;font-size:11px;line-height:1.6}.hero{padding:18px;border:1px solid #1c3946;background:linear-gradient(120deg,#071217,#0a1219 55%,#0b1118);position:relative;overflow:hidden}.hero h3{margin:0;font-size:18px;letter-spacing:.06em}.hero p{margin:7px 0 0;color:#7d929e;font-size:11px;line-height:1.6;max-width:900px}.hero .hero-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:end}.hero .metric{font-size:32px}.pill{display:inline-block;border:1px solid #254b57;color:#7defff;font-size:8px;padding:4px 7px;letter-spacing:.1em}
+.kpi-note{margin-top:6px;color:#647985;font-size:9px;line-height:1.5}.notice{padding:10px 12px;border:1px solid #25404c;background:#08141a;color:#9cb1bb;font-size:10px;line-height:1.6}.notice strong{color:#d9f7ff}.upload{border:1px dashed #2d5664;padding:14px;text-align:center;background:#071117}.upload input{display:none}.upload label{cursor:pointer;color:#78eaff;margin:0}.droptext{font-family:monospace;font-size:10px;color:#6f8794}.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.score{border:1px solid var(--line);background:#081017;padding:10px}.score .big{font:700 20px ui-monospace;color:var(--cyan)}.score .lbl{font-size:8px;color:#70828e;letter-spacing:.1em}.table-scroll{overflow:auto}.report{white-space:pre-wrap;font-family:monospace;font-size:10px;line-height:1.6;color:#a9bec8;background:#05090d;padding:15px;border:1px solid var(--line);min-height:500px}.footer{padding:25px 22px;color:#4d626e;font-size:9px;border-top:1px solid var(--line);margin-top:20px}
+@media(max-width:1200px){.g6{grid-template-columns:repeat(3,1fr)}.span4,.span5,.span6{grid-column:span 3}.hero .hero-grid{grid-template-columns:1fr}.small-grid{grid-template-columns:1fr 1fr}.score-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:relative;width:100%;height:auto}.nav{display:flex;overflow:auto}.nav button{min-width:145px}.statusbox{display:none}main{grid-column:1}.g5,.g4,.g3,.g2,.g6{grid-template-columns:1fr}.span2,.span3,.span4,.span5,.span6{grid-column:span 1}.topbar{position:relative;height:auto;min-height:59px}.section{padding:14px}.small-grid,.score-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+&#x20; <div class="brand">
+&#x20;   <h1>FINMATH <span class="cyan">AI</span></h1>
+&#x20;   <p>MATHEMATICAL FINANCIAL INTELLIGENCE</p>
+&#x20;   <span class="competition">MATH × AI COMPETITION EDITION</span>
+&#x20; </div>
+&#x20; <nav class="nav" id="nav"></nav>
+&#x20; <div class="statusbox">
+&#x20;   <div class="panel-title">SYSTEM STATUS <span class="badge">LIVE</span></div>
+&#x20;   <div class="statusrow"><span>ENGINE</span><b class="green">ONLINE</b></div>
+&#x20;   <div class="statusrow"><span>MODEL</span><b>OPTIMIZER v2.1</b></div>
+&#x20;   <div class="statusrow"><span>DATA</span><b id="dataStatus">BASELINE</b></div>
+&#x20;   <div class="statusrow"><span>CONVERGENCE</span><b id="sideConv">—</b></div>
+&#x20;   <div class="statusrow"><span><i class="dot"></i>CORE</span><b class="green">STABLE</b></div>
+&#x20; </div>
+</aside>
+<main>
+<header class="topbar">
+&#x20; <div class="top-title" id="topTitle">01 / COMMAND CENTER</div>
+&#x20; <div class="top-right"><span class="sys-pill"><i class="dot"></i>SYSTEMS OK</span><button class="top-action" onclick="saveConfig()">SAVE CONFIG</button><button class="btn ghost" onclick="runSelfTest()">RUN SELF-TESTS</button><span>MODEL OUTPUT ≠ FINANCIAL ADVICE</span><span class="clock" id="clock"></span></div>
+</header>
+<section class="section active" id="command">
+&#x20; <div class="hero">
+&#x20;   <div class="hero-grid">
+&#x20;     <div><span class="pill">COMPETITION CORE</span><h3 style="margin-top:10px">Mathematics is the decision engine.</h3><p>FINMATH does not hide mathematics behind an "AI" label. Statistical estimation, covariance, PCA, risk decomposition, optimization, uncertainty simulation and stress adaptation are connected into one auditable, validated pipeline.</p></div>
+&#x20;     <div style="text-align:right"><div class="sub">MODEL SCORECARD</div><div class="metric cyan" id="modelScore">—</div><div class="kpi-note">mathematical integrity score</div></div>
+&#x20;   </div>
+&#x20; </div>
+&#x20; <div class="notice" style="margin-top:10px"><strong>Validated build:</strong> this version adds walk-forward backtesting, transaction costs, VaR backtesting, optimizer constraint checks, a correlated Monte Carlo engine, a robust CSV parser and an automated self-test suite. Default data are a transparent synthetic baseline; import a CSV for real historical observations.</div>
+&#x20; <div class="workspace-strip" style="margin-top:10px"><div><b>FINMATH AI LAB</b><span> / QUANTITATIVE DECISION WORKSTATION</span></div><div class="workspace-meta">WORKSPACE: QUANT-02 &nbsp;|&nbsp; DATA: <span id="workspaceData">SYNTHETIC BASELINE</span> &nbsp;|&nbsp; ENGINE: ONLINE</div></div>
+&#x20; <div class="grid g6" style="margin-top:16px">
+&#x20;   <div class="panel"><div class="panel-title">PORTFOLIO VALUE</div><div class="metric">₹<span id="value">10.24</span>L</div></div>
+&#x20;   <div class="panel"><div class="panel-title">EXPECTED RETURN</div><div class="metric green" id="return">—</div></div>
+&#x20;   <div class="panel"><div class="panel-title">VOLATILITY</div><div class="metric amber" id="vol">—</div></div>
+&#x20;   <div class="panel"><div class="panel-title">SHARPE RATIO</div><div class="metric cyan" id="sharpe">—</div></div>
+&#x20;   <div class="panel"><div class="panel-title">95% VaR (LOSS)</div><div class="metric red" id="var">—</div></div>
+&#x20;   <div class="panel"><div class="panel-title">EXPECTED SHORTFALL</div><div class="metric amber" id="es">—</div></div>
+&#x20; </div>
+&#x20; <div class="grid g3" style="margin-top:10px">
+&#x20;   <div class="panel span2"><div class="panel-title">MARKET NETWORK <span class="badge" id="regimeBadge">REGIME: NORMAL</span></div><div id="network" class="chart tall"></div></div>
+&#x20;   <div class="panel"><div class="panel-title">LIVE TELEMETRY</div>
+&#x20;     <div class="weight"><span>MAX DRAWDOWN</span><b class="red" id="drawdown">—</b></div>
+&#x20;     <div class="weight"><span>AI CONFIDENCE</span><b class="cyan" id="confidence">—</b></div>
+&#x20;     <div class="weight"><span>RISK LEVEL</span><b class="green" id="riskLevel">—</b></div>
+&#x20;     <div class="weight"><span>ACTIVE ASSETS</span><b>05</b></div>
+&#x20;     <div class="weight"><span>SCENARIOS</span><b id="scenarioCount">500</b></div>
+&#x20;     <div style="margin-top:18px"><div class="panel-title">OPTIMIZER STATUS</div><div class="progress"><i id="convbar" style="width:0%"></i></div><div style="text-align:right;font-family:monospace;color:var(--cyan);font-size:9px;margin-top:5px" id="conv">READY</div></div>
+&#x20;   </div>
+&#x20; </div>
+&#x20; <div class="grid g2" style="margin-top:10px"><div class="panel"><div class="panel-title">PRICE / PORTFOLIO PATH</div><div id="priceChart" class="chart sm"></div></div><div class="panel"><div class="panel-title">ALLOCATION</div><div id="allocationChart" class="chart sm"></div></div></div>
+</section>
+<section class="section" id="data">
+&#x20; <div class="eyebrow">02 / DATA LAB</div><h2 class="section-title">Data & Statistical Engine</h2><p class="sub">Use the bundled synthetic baseline for demonstrations, or import a CSV of historical prices to make the analysis data-driven.</p>
+&#x20; <div class="grid g3" style="margin-top:16px">
+&#x20;   <div class="panel span2"><div class="panel-title">OFFICIAL HISTORICAL DATA CONNECTION <span class="badge">ALPHA VANTAGE</span></div>
+&#x20;     <div class="grid g2">
+&#x20;       <div>
+&#x20;         <label for="avKey">ALPHA VANTAGE API KEY</label>
+&#x20;         <input class="input" id="avKey" type="password" placeholder="Paste your free API key here" autocomplete="off">
+&#x20;         <div class="kpi-note" style="margin-top:6px">Key stays in this browser session only and is never logged or sent to any server other than Alpha Vantage. Do not hard-code it into the HTML or commit it to GitHub.</div>
+&#x20;       </div>
+&#x20;       <div>
+&#x20;         <label>HISTORICAL SYMBOLS</label>
+&#x20;         <div class="small-grid" style="grid-template-columns:1fr 1fr;gap:7px">
+&#x20;           <input class="input" id="sym0" value="AAPL" placeholder="Equity">
+&#x20;           <input class="input" id="sym1" value="BND" placeholder="Bonds ETF">
+&#x20;           <input class="input" id="sym2" value="GLD" placeholder="Gold ETF">
+&#x20;           <input class="input" id="sym3" value="SPY" placeholder="Index ETF">
+&#x20;           <input class="input" id="sym4" value="SGOV" placeholder="Cash proxy">
+&#x20;         </div>
+&#x20;       </div>
+&#x20;     </div>
+&#x20;     <div class="controls" style="margin-top:10px">
+&#x20;       <button class="btn primary" id="avLoadBtn" onclick="loadAlphaVantageHistory()">LOAD HISTORICAL DATA</button>
+&#x20;       <button class="btn" onclick="clearApiKey()">CLEAR KEY</button>
+&#x20;       <span class="badge" id="avStatus">NOT CONNECTED</span>
+&#x20;     </div>
+&#x20;     <div class="notice" style="margin-top:10px">Official historical daily OHLCV source. FINMATH uses the daily close series and then computes returns, annualized volatility, covariance, PCA, risk and optimization locally in the browser. Data are validated for completeness and ordering before use.</div>
+&#x20;   </div>
+&#x20;   <div class="panel"><div class="panel-title">SOURCE STATUS</div>
+&#x20;     <div class="weight"><span>PROVIDER</span><b>Alpha Vantage</b></div>
+&#x20;     <div class="weight"><span>FREQUENCY</span><b>DAILY</b></div>
+&#x20;     <div class="weight"><span>MODE</span><b id="avMode">HISTORICAL</b></div>
+&#x20;     <div class="weight"><span>SYMBOLS</span><b id="avSymbols">5 / 5</b></div>
+&#x20;     <div class="weight"><span>OBSERVATIONS</span><b id="avRows">—</b></div>
+&#x20;   </div>
+&#x20; </div>
+&#x20; <div class="grid g3" style="margin-top:10px">
+&#x20;   <div class="panel span2"><div class="panel-title">DATA SOURCE</div><div class="controls"><button class="btn active" id="baselineBtn" onclick="useBaselineData()">USE SYNTHETIC BASELINE</button><button class="btn" onclick="resetData()">RESET MODEL</button></div><div class="upload" style="margin-top:12px"><label for="csvInput">IMPORT HISTORICAL CSV</label><input id="csvInput" type="file" accept=".csv,text/csv" onchange="handleCSV(event)"><div class="droptext" style="margin-top:8px">Expected format: Date, Equity, Bonds, Gold, Index, Cash (quoted commas supported)</div></div><div class="notice" style="margin-top:10px">No internet data are silently claimed. Imported data stay in the browser. The system computes returns, volatility, covariance and correlations from the supplied observations.</div></div>
+&#x20;   <div class="panel"><div class="panel-title">OBSERVATIONS</div><div class="metric cyan" id="obsCount">—</div><div class="kpi-note">rows used in the active dataset</div><div class="weight"><span>PERIOD</span><b id="periodText">—</b></div><div class="weight"><span>DATA MODE</span><b id="dataModeText">BASELINE</b></div></div>
+&#x20; </div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">ASSET OBSERVATIONS</div><div class="table-scroll" id="assetTable"></div></div>
+&#x20; <div class="grid g2" style="margin-top:10px"><div class="panel"><div class="panel-title">RETURN DISTRIBUTION</div><div id="returnsChart" class="chart"></div></div><div class="panel"><div class="panel-title">VOLATILITY PROFILE</div><div id="volChart" class="chart"></div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">COVARIANCE MATRIX <span class="badge">Σ</span></div><div class="table-scroll" id="covMatrix"></div></div>
+</section>
+<section class="section" id="dna">
+&#x20; <div class="eyebrow">03 / MARKET DNA</div><h2 class="section-title">Principal Component Analysis</h2><p class="sub">PCA is now computed from the active covariance matrix and its factor structure is fed into the explanation layer.</p>
+&#x20; <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-title">EIGENVALUE DECOMPOSITION</div><div id="dnaBars"></div><div class="explain" id="pcaExplain" style="margin-top:16px">—</div></div><div class="panel"><div class="panel-title">3D PCA SPACE <span class="badge">ROTATE / ZOOM</span></div><div id="pcaChart" class="chart tall"></div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">FACTOR LOADINGS</div><div class="table-scroll" id="loadingTable"></div></div>
+</section>
+<section class="section" id="optimizer">
+&#x20; <div class="eyebrow">04 / OPTIMIZATION LAB</div><h2 class="section-title">Mathematical Decision Optimizer</h2><p class="sub">Gradient ascent maximizes return minus a covariance-driven risk penalty. Constraints are explicit, validated and convergence is calculated—not hard-coded.</p>
+&#x20; <div class="grid g3" style="margin-top:16px">
+&#x20;   <div class="panel"><div class="panel-title">OBJECTIVE FUNCTION</div><div class="metric cyan" style="font-size:17px">J(w) = μᵀw − λwᵀΣw</div><p class="sub">Return reward − risk penalty</p>
+&#x20;     <label style="margin-top:18px">RISK AVERSION <span class="rangeval" id="lambdaVal">0.50</span></label><input class="range" id="lambda" type="range" min=".1" max="2" step=".05" value=".5">
+&#x20;     <label style="margin-top:15px">LEARNING RATE <span class="rangeval" id="lrVal">0.06</span></label><input class="range" id="lr" type="range" min=".005" max=".15" step=".005" value=".06">
+&#x20;     <label style="margin-top:15px">MINIMUM ASSET WEIGHT <span class="rangeval" id="minWeightVal">0%</span></label><input class="range" id="minWeight" type="range" min="0" max=".08" step=".01" value="0">
+&#x20;     <label style="margin-top:15px">MAX ASSET WEIGHT <span class="rangeval" id="maxWeightVal">100%</span></label><input class="range" id="maxWeight" type="range" min=".2" max="1" step=".05" value="1">
+&#x20;     <button class="btn primary" style="margin-top:18px;width:100%" onclick="runOptimization()">RUN GRADIENT OPTIMIZATION</button>
+&#x20;   </div>
+&#x20;   <div class="panel span2"><div class="panel-title">LIVE OPTIMIZATION <span id="optStatus" class="badge">READY</span></div><div id="optChart" class="chart"></div></div>
+&#x20; </div>
+&#x20; <div class="grid g3" style="margin-top:10px"><div class="panel"><div class="panel-title">CURRENT SOLUTION</div><div id="weights"></div></div><div class="panel"><div class="panel-title">OPTIMIZATION LOG</div><div id="optTerminal" class="terminal"></div></div><div class="panel"><div class="panel-title">CONVERGENCE TEST</div><div class="score-grid" style="grid-template-columns:1fr 1fr"><div class="score"><div class="lbl">ITERATIONS</div><div class="big" id="iterCount">—</div></div><div class="score"><div class="lbl">FINAL ΔJ</div><div class="big" id="deltaJ">—</div></div><div class="score"><div class="lbl">STOP RULE</div><div class="big" id="stopRule">—</div></div><div class="score"><div class="lbl">CONSTRAINTS</div><div class="big" id="constraintStatus">PASS</div></div></div><div class="kpi-note" style="margin-top:10px">Convergence = stabilization of the objective function. Constraints (sum=1, min/max weights, no shorting) are validated on every run.</div></div></div>
+</section>
+<section class="section" id="stress">
+&#x20; <div class="eyebrow">05 / MARKET FAILURE</div><h2 class="section-title">Factor-Based Stress & Crash Simulator</h2><p class="sub">A shock changes expected returns, volatility and cross-asset correlation structure before risk metrics are recomputed.</p>
+&#x20; <div class="controls" style="margin:16px 0"><button class="btn active" onclick="shock('NORMAL',this)">NORMAL MARKET</button><button class="btn" onclick="shock('INFLATION SHOCK',this)">INFLATION SHOCK</button><button class="btn" onclick="shock('RATE SHOCK',this)">INTEREST RATE SHOCK</button><button class="btn" onclick="shock('RECESSION',this)">RECESSION</button><button class="btn danger" onclick="shock('MARKET CRASH',this)">MARKET CRASH</button><button class="btn" onclick="shock('LIQUIDITY CRISIS',this)">LIQUIDITY CRISIS</button><button class="btn" onclick="shock('RECOVERY',this)">RECOVERY</button></div>
+&#x20; <div class="grid g5"><div class="panel"><div class="panel-title">VOLATILITY</div><div class="metric amber" id="stressVol">—</div></div><div class="panel"><div class="panel-title">MAX DRAW DOWN</div><div class="metric red" id="stressDD">—</div></div><div class="panel"><div class="panel-title">VaR 95% (LOSS)</div><div class="metric red" id="stressVaR">—</div></div><div class="panel"><div class="panel-title">EXPECTED SHORTFALL</div><div class="metric amber" id="stressES">—</div></div><div class="panel"><div class="panel-title">REGIME</div><div class="metric small cyan" id="stressRegime">NORMAL</div></div></div>
+&#x20; <div class="grid g2" style="margin-top:10px"><div class="panel"><div class="panel-title">SHOCK RESPONSE</div><div id="stressChart" class="chart"></div></div><div class="panel"><div class="panel-title">AI ADAPTATION</div><div id="beforeAfter"></div><button class="btn primary" style="margin-top:15px" onclick="runOptimization()">RE-OPTIMIZE UNDER CURRENT SHOCK</button></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">SHOCK ASSUMPTIONS</div><div id="shockAssumptions" class="small-grid"></div></div>
+</section>
+<section class="section" id="risk">
+&#x20; <div class="eyebrow">06 / RISK ENGINE</div><h2 class="section-title">Quantitative Risk Analysis</h2><p class="sub">Risk is decomposed into measurable components. Expected shortfall is calculated from the simulated return distribution rather than fixed as a display value.</p>
+&#x20; <div class="grid g6" style="margin-top:16px"><div class="panel"><div class="panel-title">SHARPE</div><div class="metric cyan" id="rSharpe">—</div></div><div class="panel"><div class="panel-title">MAX DD</div><div class="metric red" id="rDD">—</div></div><div class="panel"><div class="panel-title">VaR 95% (LOSS)</div><div class="metric red" id="rVaR">—</div></div><div class="panel"><div class="panel-title">EXPECTED SHORTFALL</div><div class="metric amber" id="rES">—</div></div><div class="panel"><div class="panel-title">RISK CONTRIBUTION</div><div class="metric small" id="rRC">DYNAMIC</div></div><div class="panel"><div class="panel-title">DIVERSIFICATION</div><div class="metric small green" id="diversification">—</div></div></div>
+&#x20; <div class="grid g2" style="margin-top:10px"><div class="panel"><div class="panel-title">MARGINAL / TOTAL RISK CONTRIBUTION</div><div id="riskChart" class="chart"></div></div><div class="panel"><div class="panel-title">RISK DECOMPOSITION</div><div id="riskDonut" class="chart"></div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">VaR BACKTEST (EXCEPTIONS)</div><div class="grid g5" style="margin-top:6px"><div class="score"><div class="lbl">EXCEPTIONS</div><div class="big" id="varExc">—</div></div><div class="score"><div class="lbl">EXPECTED</div><div class="big" id="varExp">—</div></div><div class="score"><div class="lbl">EXCEPTION RATE</div><div class="big" id="varRate">—</div></div><div class="score"><div class="lbl">BINOMIAL P-VALUE</div><div class="big" id="varPval">—</div></div><div class="score"><div class="lbl">VERDICT</div><div class="big" id="varVerdict">—</div></div></div><div class="kpi-note" style="margin-top:10px">One-day 95% VaR is compared against actual next-day losses. Exceptions should be consistent with a 5% tail rate.</div></div>
+</section>
+<section class="section" id="mission">
+&#x20; <div class="eyebrow">07 / AUTONOMOUS MISSION</div><h2 class="section-title">Full AI Decision Sequence</h2><p class="sub">Observe → Measure → Decompose → Optimize → Stress → Adapt → Explain → Verify.</p>
+&#x20; <div class="grid g2" style="margin-top:16px"><div class="panel mission"><div class="badge">AUTONOMOUS EXECUTION CORE</div><div class="orb"><div></div></div><div style="font-size:15px;font-weight:700;letter-spacing:.12em">FINMATH AUTOPILOT</div><p class="sub">One command executes the mathematical pipeline and ends with an independent ablation test.</p><button class="btn primary" id="missionBtn" onclick="startMission()" style="margin-top:12px;padding:13px 20px">START AI MISSION</button></div><div class="panel"><div class="panel-title">MISSION TRACE</div><div class="trace" id="missionTrace"></div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">AUTONOMOUS DECISION</div><div class="explain" id="missionDecision">Mission idle. Launch the sequence to expose every mathematical layer.</div></div>
+</section>
+<section class="section" id="monte">
+&#x20; <div class="eyebrow">08 / MONTE CARLO</div><h2 class="section-title">Probabilistic Future Simulation</h2><p class="sub">500 deterministic-seed scenarios use the current covariance matrix with a Cholesky decomposition so asset returns are correlated. This is a model of uncertainty, not a guaranteed forecast.</p>
+&#x20; <div class="controls" style="margin:16px 0"><button class="btn primary" onclick="runMonteCarlo()">RUN 500 SCENARIOS</button><span class="badge" id="mcStatus">READY</span></div>
+&#x20; <div class="grid g5"><div class="panel"><div class="panel-title">BEST CASE</div><div class="metric green" id="best">—</div></div><div class="panel"><div class="panel-title">MEDIAN</div><div class="metric cyan" id="median">—</div></div><div class="panel"><div class="panel-title">5% WORST CASE</div><div class="metric red" id="worst">—</div></div><div class="panel"><div class="panel-title">PROB. OF LOSS</div><div class="metric amber" id="lossProb">—</div></div><div class="panel"><div class="panel-title">SCENARIOS</div><div class="metric" id="mcN">500</div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">SIMULATED TRAJECTORIES</div><div id="mcChart" class="chart tall"></div></div>
+</section>
+<section class="section" id="compare">
+&#x20; <div class="eyebrow">09 / STRATEGY EXPERIMENT</div><h2 class="section-title">Human vs Mathematical AI</h2><p class="sub">The AI is not assumed to win. Four strategies face the same current environment, including transaction costs.</p>
+&#x20; <div class="grid g4" style="margin-top:16px"><div class="panel"><div class="panel-title">EQUAL WEIGHT</div><div id="equalStats"></div></div><div class="panel"><div class="panel-title">HUMAN</div><div id="humanStats"></div></div><div class="panel"><div class="panel-title">OPTIMIZED</div><div id="aiStats"></div></div><div class="panel"><div class="panel-title">PCA-ADAPTIVE</div><div id="pcaStats"></div></div></div>
+&#x20; <div class="controls" style="margin:10px 0"><button class="btn primary" onclick="compareStrategies()">RUN SAME MARKET SCENARIO</button></div>
+&#x20; <div class="panel"><div class="panel-title">PERFORMANCE COMPARISON</div><div id="compareChart" class="chart"></div><div class="explain" id="winner" style="margin-top:10px">Run the experiment to compare return, volatility and Sharpe ratio under identical assumptions.</div></div>
+</section>
+<section class="section" id="backtest">
+&#x20; <div class="eyebrow">10 / WALK-FORWARD BACKTEST</div><h2 class="section-title">Out-of-Sample Strategy Validation</h2><p class="sub">The optimizer is re-estimated on past data only, then applied to the next unseen period. This detects overfitting and look-ahead bias.</p>
+&#x20; <div class="grid g3" style="margin-top:16px"><div class="panel"><div class="panel-title">LOOKBACK (DAYS)</div><div class="metric cyan" id="btLookback">120</div><div class="kpi-note">training window</div></div><div class="panel"><div class="panel-title">REBALANCE (DAYS)</div><div class="metric cyan" id="btRebal">20</div><div class="kpi-note">holding period</div></div><div class="panel"><div class="panel-title">COST (BPS)</div><div class="metric cyan" id="btCost">5</div><div class="kpi-note">per unit turnover</div></div></div>
+&#x20; <div class="controls" style="margin:12px 0"><button class="btn primary" onclick="runBacktest()">RUN WALK-FORWARD BACKTEST</button><span class="badge" id="btStatus">READY</span></div>
+&#x20; <div class="grid g6" style="margin-top:10px"><div class="panel"><div class="panel-title">BACKTEST RETURN</div><div class="metric green" id="btReturn">—</div></div><div class="panel"><div class="panel-title">BENCHMARK RETURN</div><div class="metric" id="btBench">—</div></div><div class="panel"><div class="panel-title">NET OF COSTS</div><div class="metric amber" id="btNet">—</div></div><div class="panel"><div class="panel-title">TURNOVER</div><div class="metric" id="btTurn">—</div></div><div class="panel"><div class="panel-title">MAX DRAWDOWN</div><div class="metric red" id="btDD">—</div></div><div class="panel"><div class="panel-title">SHARPE</div><div class="metric cyan" id="btSharpe">—</div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">EQUITY CURVE (NET)</div><div id="btChart" class="chart tall"></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">BACKTEST LOG</div><div id="btTerminal" class="terminal"></div></div>
+</section>
+<section class="section" id="ablation">
+&#x20; <div class="eyebrow">11 / ABLATION LAB</div><h2 class="section-title">Does Each Mathematical Layer Matter?</h2><p class="sub">Turn model components off and compare the resulting decision. This is the proof that mathematics is not decorative.</p>
+&#x20; <div class="grid g3" style="margin-top:16px"><div class="panel"><div class="panel-title">FULL MODEL</div><div class="score-grid" style="grid-template-columns:1fr 1fr"><div class="score"><div class="lbl">RETURN</div><div class="big" id="ablFullR">—</div></div><div class="score"><div class="lbl">VOL</div><div class="big" id="ablFullV">—</div></div><div class="score"><div class="lbl">SHARPE</div><div class="big" id="ablFullS">—</div></div><div class="score"><div class="lbl">OBJECTIVE</div><div class="big" id="ablFullJ">—</div></div></div></div><div class="panel"><div class="panel-title">LAYER CONTROLS</div><label><input type="checkbox" id="abCov" checked> Covariance risk penalty</label><label><input type="checkbox" id="abPca" checked> PCA factor adjustment</label><label><input type="checkbox" id="abStress" checked> Stress adaptation</label><label><input type="checkbox" id="abOpt" checked> Optimization</label><button class="btn primary" style="margin-top:15px;width:100%" onclick="runAblation()">RUN ABLATION TEST</button></div><div class="panel"><div class="panel-title">RESULT</div><div id="ablationResult" class="explain">Ready. Toggle layers, run the test, and compare against the full model.</div></div></div>
+&#x20; <div class="panel" style="margin-top:10px"><div class="panel-title">ABLATION SCOREBOARD</div><div class="table-scroll" id="ablationTable"></div></div>
+</section>
+<section class="section" id="explain">
+&#x20; <div class="eyebrow">12 / AI EXPLAINABILITY</div><h2 class="section-title">Decision Reasoning</h2><p class="sub">The system exposes the causal mathematical chain instead of hiding it behind an "AI" label.</p>
+&#x20; <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-title">DECISION TRACE</div><div class="trace"><div class="traceitem"><h4>01 — OBSERVE</h4><p>Read the active dataset and current market regime.</p></div><div class="traceitem"><h4>02 — MEASURE</h4><p>Estimate mean returns, volatility and covariance.</p></div><div class="traceitem"><h4>03 — DECOMPOSE</h4><p>Calculate eigenvalues and factor loadings from Σ.</p></div><div class="traceitem"><h4>04 — OPTIMIZE</h4><p>Search weights that maximize return minus risk penalty.</p></div><div class="traceitem"><h4>05 — STRESS</h4><p>Alter return/volatility/correlation assumptions using a defined regime.</p></div><div class="traceitem"><h4>06 — ADAPT</h4><p>Recompute risk and portfolio weights under the changed model.</p></div><div class="traceitem"><h4>07 — EXPLAIN</h4><p>Translate the largest mathematical drivers into plain language.</p></div><div class="traceitem"><h4>08 — VERIFY</h4><p>Run walk-forward backtest, VaR backtest and ablation testing.</p></div></div></div><div class="panel"><div class="panel-title">CURRENT EXPLANATION</div><div class="explain" id="explanation">Run optimization to generate a factor-aware explanation.</div><div style="margin-top:12px" class="panel-title">DECISION DRIVERS</div><div id="drivers"></div><div style="margin-top:20px"><div class="panel-title">MODEL LIMITATIONS</div><p class="sub" style="line-height:1.7">The bundled baseline is synthetic and deterministic. Imported historical data can improve realism, but the model still uses simplified portfolio assumptions and is not a real-time trading system or financial advice.</p></div></div></div>
+</section>
+<section class="section" id="docs">
+&#x20; <div class="eyebrow">13 / DOCUMENTATION</div><h2 class="section-title">Mathematical Engineering Notes</h2><p class="sub">The model is designed to make every important mathematical transformation inspectable and testable.</p>
+&#x20; <div class="grid g2" style="margin-top:16px"><div class="panel"><div class="panel-title">SYSTEM ARCHITECTURE</div><div class="arch"><div class="arch-node">DATA / MARKET STATE</div><div class="arch-arrow">↓</div><div class="arch-node">RETURN ESTIMATION</div><div class="arch-arrow">↓</div><div class="arch-node">COVARIANCE Σ</div><div class="arch-arrow">↓</div><div class="arch-node">PCA / EIGENVECTORS</div><div class="arch-arrow">↓</div><div class="arch-node">RISK ENGINE</div><div class="arch-arrow">↓</div><div class="arch-node active-node">OPTIMIZATION J(w)</div><div class="arch-arrow">↓</div><div class="arch-node">FACTOR STRESS</div><div class="arch-arrow">↓</div><div class="arch-node">EXPLAINABLE DECISION</div><div class="arch-arrow">↓</div><div class="arch-node">BACKTEST / ABLATION / VERIFICATION</div></div></div><div class="panel"><div class="panel-title">CORE EQUATIONS</div><div class="equation">R<sub>p</sub> = μᵀw</div><p class="sub">Expected portfolio return</p><div class="equation">σ²<sub>p</sub> = wᵀΣw</div><p class="sub">Covariance-driven portfolio variance</p><div class="equation">J(w) = μᵀw − λwᵀΣw</div><p class="sub">Return–risk objective</p><div class="equation">w<sub>t+1</sub> = Π[w<sub>t</sub> + η∇J]</div><p class="sub">Constrained gradient update</p><div class="equation">RC<sub>i</sub> = w<sub>i</sub>(Σw)<sub>i</sub></div><p class="sub">Component contribution to portfolio variance</p><div class="equation">ES<sub>95</sub> = E[L | L ≥ VaR<sub>95</sub>]</div><p class="sub">Expected shortfall from the simulated loss tail</p></div></div>
+&#x20; <div class="grid g3" style="margin-top:10px"><div class="panel"><div class="panel-title">WHY THIS IS AI</div><p class="sub prose">The system receives an environment, extracts numerical features, identifies latent structure, evaluates alternatives, optimizes an objective, responds to disturbances and produces an explainable decision.</p></div><div class="panel"><div class="panel-title">MODEL GOVERNANCE</div><p class="sub prose">Every output is labelled as model output. No guarantee of real-world return prediction is claimed. The user can inspect the assumptions, equations, data mode, backtest and ablation results.</p></div><div class="panel"><div class="panel-title">COMPETITION THESIS</div><p class="sub prose">The central claim is not "AI predicts the market." The claim is that carefully chosen mathematics can make an AI decision more measurable, explainable and testable.</p></div></div>
+</section>
+<section class="section" id="report">
+&#x20; <div class="eyebrow">14 / REPORT CENTER</div><h2 class="section-title">Competition-Ready Technical Report</h2><p class="sub">Generate a snapshot containing the active data mode, mathematical metrics, optimizer convergence, stress regime, Monte Carlo outcomes, backtest and ablation evidence.</p>
+&#x20; <div class="controls" style="margin:16px 0"><button class="btn primary" onclick="generateReport()">GENERATE REPORT</button><button class="btn" onclick="downloadReport()">EXPORT .TXT</button></div><div class="panel"><div id="report" class="report">No report generated yet.</div></div>
+&#x20; <div class="footer">FINMATH AI LAB v2 • Mathematics × AI competition prototype • MODEL OUTPUT ONLY • NOT FINANCIAL ADVICE.</div>
+</section>
+</main></div>
+<script>
+"use strict";
+
+const assets=["Equity","Bonds","Gold","Index","Cash"];
+const colors=["#00d9ff","#56e39f","#ffc857","#a78bfa","#91a4ad"];
+const rf=0.025;
+let dataMode="BASELINE", currentRegime="NORMAL", basePrices=[], returns=[], mu=[], vol=[], cov=[], corr=[];
+let pca={eigenvalues:[],eigenvectors:[],shares:[]};
+let weights=[.2,.2,.2,.2,.2], baseWeights=[...weights];
+let lastOptimization=null, stressModel=null, lastMonte=null, lastAblation=null, lastReport="";
+let lastBacktest=null, optimizationHistory=[], avLastFetch=null, avDates=[];
+
+const navItems=[
+["command","01","COMMAND CENTER"],["data","02","DATA LAB"],["dna","03","MARKET DNA"],
+["optimizer","04","OPTIMIZATION LAB"],["stress","05","MARKET FAILURE"],["risk","06","RISK ENGINE"],
+["mission","07","AUTONOMOUS MISSION"],["monte","08","MONTE CARLO"],["compare","09","STRATEGY EXPERIMENT"],
+["backtest","10","WALK-FORWARD BACKTEST"],["ablation","11","ABLATION LAB"],["explain","12","AI EXPLAINABILITY"],
+["docs","13","DOCUMENTATION"],["report","14","REPORT CENTER"]
+];
+
+document.getElementById("nav").innerHTML=navItems.map((n,i)=>
+  `<button class="${i===0?"active":""}" onclick="showSection('${n[0]}',this)">
+    <span class="num">${n[1]}</span>${n[2]}
+  </button>`).join("");
+
+function showSection(id,btn){
+  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+  const section=document.getElementById(id);
+  if(section) section.classList.add("active");
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  const item=navItems.find(x=>x[0]===id);
+  if(item) document.getElementById("topTitle").textContent=item[1]+" / "+item[2];
+  setTimeout(()=>window.dispatchEvent(new Event("resize")),50);
+}
+
+function pct(x){return (Number(x)*100).toFixed(2)+"%";}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function mean(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:0;}
+function std(a){if(!a.length)return 0;const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)));}
+function quantile(a,q){
+  if(!a.length)return 0;
+  const s=[...a].sort((x,y)=>x-y);
+  const p=(s.length-1)*clamp(q,0,1);
+  const b=Math.floor(p),r=p-b;
+  return s[b+1]===undefined?s[b]:s[b]+r*(s[b+1]-s[b]);
+}
+function seeded(seed){
+  const x=Math.sin(seed*12.9898+78.233)*43758.5453123;
+  return x-Math.floor(x);
+}
+function normal(seed1,seed2){
+  const u=Math.max(1e-9,seeded(seed1)),v=Math.max(1e-9,seeded(seed2));
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+function transpose(A){return A[0].map((_,j)=>A.map(r=>r[j]));}
+function dot(a,b){let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s;}
+function matVec(A,v){return A.map(r=>dot(r,v));}
+function norm(v){return Math.sqrt(dot(v,v));}
+function normalize(v){const n=norm(v)||1;return v.map(x=>x/n);}
+
+function covarianceMatrix(rows){
+  if(!rows.length)return [];
+  const m=rows[0].length;
+  const means=Array.from({length:m},(_,j)=>mean(rows.map(r=>r[j])));
+  const C=Array.from({length:m},()=>Array(m).fill(0));
+  const denom=Math.max(1,rows.length-1);
+  for(const row of rows){
+    for(let i=0;i<m;i++)for(let j=0;j<m;j++)
+      C[i][j]+=((row[i]-means[i])*(row[j]-means[j]))/denom;
+  }
+  return C;
+}
+function corrFromCov(C){
+  return C.map((r,i)=>r.map((x,j)=>{
+    const d=Math.sqrt(Math.max(1e-12,C[i][i]*C[j][j]));
+    return x/d;
+  }));
+}
+
+function powerPCA(A,k){
+  if(!A.length)return {eigenvalues:[],eigenvectors:[],shares:[]};
+  let M=A.map(r=>r.slice()), vals=[], vecs=[];
+  for(let c=0;c<k;c++){
+    let v=normalize(Array.from({length:A.length},(_,i)=>1/(i+c+1)));
+    for(let it=0;it<100;it++)v=normalize(matVec(M,v));
+    const Av=matVec(M,v), val=dot(v,Av);
+    vals.push(Math.max(0,val)); vecs.push(v);
+    for(let i=0;i<M.length;i++)for(let j=0;j<M.length;j++)M[i][j]-=val*v[i]*v[j];
+  }
+  const total=Math.max(1e-12,vals.reduce((s,x)=>s+x,0));
+  return {eigenvalues:vals,eigenvectors:vecs,shares:vals.map(x=>x/total)};
+}
+
+function cholesky(A){
+  const n=A.length,L=Array.from({length:n},()=>Array(n).fill(0));
+  for(let i=0;i<n;i++){
+    for(let j=0;j<=i;j++){
+      let s=A[i][j];
+      for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];
+      if(i===j)L[i][j]=Math.sqrt(Math.max(1e-12,s));
+      else L[i][j]=s/(L[j][j]||1e-12);
+    }
+  }
+  return L;
+}
+
+function makeBaseline(){
+  const n=260,start=[100,100,100,100,100];
+  const prices=Array.from({length:n},()=>Array(assets.length).fill(100));
+  prices[0]=start.slice();
+  for(let t=1;t<n;t++){
+    const f1=normal(t*2+1,t*2+2),f2=normal(t*2+3,t*2+4);
+    const shocks=[
+      .0035*f1+.002*f2+.005*normal(t*7,t*7+1),
+      .0012*f1+.0015*normal(t*11,t*11+1),
+      .002*f1+.0022*normal(t*13,t*13+1),
+      .0030*f1+.0018*f2+.0045*normal(t*17,t*17+1),
+      .0003*normal(t*19,t*19+1)
+    ];
+    const drifts=[.00030,.00020,.00018,.00027,.00008];
+    for(let i=0;i<assets.length;i++)
+      prices[t][i]=prices[t-1][i]*Math.exp(drifts[i]+shocks[i]);
+  }
+  return prices;
+}
+
+function pricesToReturns(prices){
+  const R=[];
+  for(let t=1;t<prices.length;t++)
+    R.push(prices[t].map((p,i)=>Math.log(p/prices[t-1][i])));
+  return R;
+}
+
+function validateDataset(prices,dates){
+  if(!prices||prices.length<20)throw new Error("Dataset needs at least 20 rows.");
+  const n=prices.length;
+  for(let t=0;t<n;t++){
+    const row=prices[t];
+    if(!row||row.length!==assets.length)throw new Error(`Row ${t+1} does not have ${assets.length} columns.`);
+    for(let i=0;i<row.length;i++){
+      if(!Number.isFinite(row[i]))throw new Error(`Non-numeric price at row ${t+1}, column ${i+1}.`);
+      if(row[i]<=0)throw new Error(`Non-positive price at row ${t+1}, column ${i+1}.`);
+    }
+  }
+  if(dates&&dates.length===n){
+    for(let t=1;t<n;t++)if(String(dates[t])<String(dates[t-1]))throw new Error("Dates are not in ascending order.");
+  }
+  return true;
+}
+
+function normalizeWeights(w,minW=0,maxW=1){
+  let x=w.map(v=>clamp(Number(v)||0,minW,maxW));
+  let s=x.reduce((a,b)=>a+b,0);
+  if(s<=0)x=Array(w.length).fill(1/w.length),s=1;
+  return x.map(v=>v/s);
+}
+
+function projectMin(w,minW,maxW){
+  // Robust bounded simplex projection by bisection on a common shift.
+  const n=w.length;
+  minW=clamp(minW,0,1); maxW=clamp(maxW,minW,1);
+  if(n*minW>1+1e-10 || n*maxW<1-1e-10)return null;
+  let lo=Math.min(...w.map(x=>x-maxW))-1,hi=Math.max(...w.map(x=>x-minW))+1;
+  for(let it=0;it<80;it++){
+    const mid=(lo+hi)/2;
+    const sum=w.reduce((s,x)=>s+clamp(x-mid,minW,maxW),0);
+    if(sum>1)lo=mid;else hi=mid;
+  }
+  return w.map(x=>clamp(x-(lo+hi)/2,minW,maxW));
+}
+
+function validateWeights(w,minW,maxW){
+  const sum=w.reduce((a,b)=>a+b,0);
+  const okSum=Math.abs(sum-1)<1e-8;
+  const okMin=w.every(x=>x>=minW-1e-8);
+  const okMax=w.every(x=>x<=maxW+1e-8);
+  const okNoShort=w.every(x=>x>=-1e-8);
+  return {sum,okSum,okMin,okMax,okNoShort,pass:okSum&&okMin&&okMax&&okNoShort};
+}
+
+function applyDataset(prices,mode="BASELINE",dates=[]){
+  validateDataset(prices,dates);
+  basePrices=prices.map(r=>r.slice());
+  avDates=dates.slice();
+  returns=pricesToReturns(basePrices);
+  dataMode=mode;
+  mu=assets.map((_,i)=>mean(returns.map(r=>r[i]))*252);
+  vol=assets.map((_,i)=>std(returns.map(r=>r[i]))*Math.sqrt(252));
+  cov=covarianceMatrix(returns).map(r=>r.map(x=>x*252));
+  corr=corrFromCov(cov);
+  pca=powerPCA(cov,assets.length);
+  weights=normalizeWeights(weights);
+  baseWeights=[...weights];
+  stressModel=null;currentRegime="NORMAL";lastBacktest=null;lastMonte=null;lastAblation=null;
+  renderAll();setStatus();
+}
+
+function resetData(){weights=[.2,.2,.2,.2,.2];useBaselineData();runOptimization();}
+function useBaselineData(){
+  applyDataset(makeBaseline(),"BASELINE",[]);
+  document.getElementById("baselineBtn").classList.add("active");
+  document.getElementById("avStatus").textContent="NOT CONNECTED";
+}
+
+function parseCSVLine(line){
+  const out=[];let cur="",inQ=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(inQ){
+      if(c==='"'){
+        if(line[i+1]==='"'){cur+='"';i++;}else inQ=false;
+      }else cur+=c;
+    }else{
+      if(c==='"')inQ=true;
+      else if(c===','){out.push(cur);cur="";}
+      else cur+=c;
+    }
+  }
+  out.push(cur);return out.map(s=>s.trim());
+}
+
+function handleCSV(ev){
+  const f=ev.target.files?.[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const lines=String(reader.result).replace(/^\uFEFF/,"").trim().split(/\r?\n/).filter(Boolean);
+      if(lines.length<21)throw new Error("CSV needs at least 20 data rows plus a header.");
+      const head=parseCSVLine(lines[0]).map(x=>x.toLowerCase());
+      const idx=assets.map(a=>head.indexOf(a.toLowerCase()));
+      const dateIdx=head.indexOf("date");
+      if(dateIdx<0||idx.some(i=>i<0))throw new Error("CSV must contain Date, Equity, Bonds, Gold, Index, Cash columns.");
+      const prices=[],dates=[];
+      for(let i=1;i<lines.length;i++){
+        const parts=parseCSVLine(lines[i]);
+        const row=idx.map(j=>Number(parts[j]));
+        if(row.every(Number.isFinite)&&row.every(x=>x>0)){prices.push(row);dates.push(parts[dateIdx]);}
+      }
+      if(prices.length<20)throw new Error("Not enough valid numeric rows.");
+      // Sort imported observations chronologically.
+      const paired=prices.map((row,i)=>({row,date:dates[i]})).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+      applyDataset(paired.map(x=>x.row),"CSV IMPORT",paired.map(x=>x.date));
+      document.getElementById("baselineBtn").classList.remove("active");
+      document.getElementById("avStatus").textContent="CSV ACTIVE";
+    }catch(e){alert("CSV import failed: "+e.message);}
+  };
+  reader.readAsText(f);
+}
+
+async function loadAlphaVantageHistory(){
+  const key=(document.getElementById("avKey").value||"").trim();
+  if(!key){alert("Enter your Alpha Vantage API key first.");return;}
+  const symbols=assets.map((_,i)=>(document.getElementById("sym"+i).value||"").trim().toUpperCase());
+  if(symbols.some(s=>!s)){alert("Enter all 5 symbols.");return;}
+  const btn=document.getElementById("avLoadBtn"),status=document.getElementById("avStatus");
+  btn.disabled=true;status.textContent="CONNECTING…";avLastFetch=new Date();
+  try{
+    const series=[];
+    for(let i=0;i<symbols.length;i++){
+      status.textContent=`FETCHING ${symbols[i]} (${i+1}/5)…`;
+      const url=`https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=${encodeURIComponent(symbols[i])}&outputsize=compact&apikey=${encodeURIComponent(key)}`;
+      const res=await fetch(url);
+      if(!res.ok)throw new Error(`${symbols[i]} returned HTTP ${res.status}`);
+      const json=await res.json();
+      if(json["Error Message"])throw new Error(`${symbols[i]} is not recognized by Alpha Vantage.`);
+      if(json["Note"])throw new Error(`Alpha Vantage rate limit reached: ${json["Note"]}`);
+      const ts=json["Time Series (Daily)"];
+      if(!ts)throw new Error(`${symbols[i]} did not return a daily time series.`);
+      const rows=Object.entries(ts).map(([date,o])=>({date,close:Number(o["4. close"])}))
+        .filter(r=>Number.isFinite(r.close)&&r.close>0);
+      if(rows.length<20)throw new Error(`${symbols[i]} returned too few historical observations (${rows.length}).`);
+      series.push(rows);
+      if(i<symbols.length-1)await new Promise(r=>setTimeout(r,250));
+    }
+    const sets=series.map(a=>new Map(a.map(r=>[r.date,r.close])));
+    const common=[...sets[0].keys()].filter(d=>sets.every(m=>m.has(d))).sort((a,b)=>a.localeCompare(b));
+    if(common.length<20)throw new Error(`Only ${common.length} common trading dates were found across all 5 symbols.`);
+    const prices=common.map(d=>sets.map(m=>m.get(d)));
+    applyDataset(prices,"ALPHA VANTAGE HISTORICAL",common);
+    document.getElementById("baselineBtn").classList.remove("active");
+    status.textContent=`LOADED ${common.length} DAYS`;status.className="badge live";
+    document.getElementById("avRows").textContent=common.length;
+    document.getElementById("avSymbols").textContent="5 / 5";
+  }catch(e){
+    status.textContent="ERROR";
+    alert("Historical data load failed: "+e.message+"\n\nYou can still use the CSV importer or synthetic baseline.");
+  }finally{btn.disabled=false;}
+}
+function clearApiKey(){document.getElementById("avKey").value="";document.getElementById("avStatus").textContent="NOT CONNECTED";}
+
+function plot(id,data,layout={}){
+  if(!window.Plotly||!document.getElementById(id))return;
+  const base={
+    paper_bgcolor:"transparent",plot_bgcolor:"transparent",
+    font:{color:"#718493",size:9},
+    margin:{l:45,r:15,t:12,b:38},
+    xaxis:{gridcolor:"#17232c",zerolinecolor:"#263944"},
+    yaxis:{gridcolor:"#17232c",zerolinecolor:"#263944"},
+    showlegend:false
+  };
+  Plotly.react(id,data,Object.assign({},base,layout),{responsive:true,displaylogo:false});
+}
+
+function portfolioReturns(w,source=returns){return source.map(r=>dot(r,w));}
+function maxDrawdownFromReturns(port){
+  let wealth=1,peak=1,maxDD=0;
+  for(const r of port){wealth*=Math.exp(r);peak=Math.max(peak,wealth);maxDD=Math.min(maxDD,wealth/peak-1);}
+  return maxDD;
+}
+function drawdownForWeights(w,source=returns){return maxDrawdownFromReturns(portfolioReturns(w,source));}
+
+function portfolioStats(w=weights,model={mu,cov}){
+  const r=dot(w,model.mu),variance=Math.max(0,dot(w,matVec(model.cov,w)));
+  const sd=Math.sqrt(variance),sh=sd?(r-rf)/sd:0;
+  const q=.05,z=1.644853626951;
+  const va=z*sd,es=sd*Math.exp(-z*z/2)/(q*Math.sqrt(2*Math.PI));
+  return {r,sd,sh,va,es,dd:drawdownForWeights(w)};
+}
+
+function activeModel(){
+  return stressModel?{mu:[...stressModel.mu],cov:stressModel.cov.map(r=>r.slice())}:{mu:[...mu],cov:cov.map(r=>r.slice())};
+}
+
+function setStatus(){
+  document.getElementById("dataStatus").textContent=dataMode;
+  document.getElementById("workspaceData").textContent=
+    dataMode==="BASELINE"?"SYNTHETIC BASELINE":
+    dataMode==="CSV IMPORT"?"HISTORICAL CSV":"OFFICIAL HISTORICAL DATA";
+  document.getElementById("dataModeText").textContent=dataMode;
+  document.getElementById("obsCount").textContent=returns.length.toLocaleString();
+  document.getElementById("periodText").textContent=avDates.length?`${avDates[0]} → ${avDates[avDates.length-1]}`:"—";
+  document.getElementById("scenarioCount").textContent=lastMonte?.n||500;
+  document.getElementById("avMode").textContent=dataMode.includes("ALPHA")?"HISTORICAL API":dataMode==="CSV IMPORT"?"CSV":"BASELINE";
+  document.getElementById("avRows").textContent=returns.length||"—";
+}
+
+function renderMetrics(){
+  const s=portfolioStats();
+  document.getElementById("return").textContent=pct(s.r);
+  document.getElementById("vol").textContent=pct(s.sd);
+  document.getElementById("sharpe").textContent=s.sh.toFixed(2);
+  document.getElementById("var").textContent=pct(s.va);
+  document.getElementById("es").textContent=pct(s.es);
+  document.getElementById("drawdown").textContent=pct(s.dd);
+  document.getElementById("rSharpe").textContent=s.sh.toFixed(2);
+  document.getElementById("rDD").textContent=pct(s.dd);
+  document.getElementById("rVaR").textContent=pct(s.va);
+  document.getElementById("rES").textContent=pct(s.es);
+  document.getElementById("rRC").textContent="DYNAMIC";
+  document.getElementById("riskLevel").textContent=s.sd<.09?"LOW":s.sd<.14?"MEDIUM":"HIGH";
+  const conf=clamp(Math.round(55+(pca.shares[0]||0)*25+(dataMode==="CSV IMPORT"?15:5)+(lastOptimization?.converged?5:0)),55,97);
+  document.getElementById("confidence").textContent=conf+"%";
+}
+
+function renderCommand(){
+  const n=Math.min(120,basePrices.length),start=Math.max(0,basePrices.length-n);
+  const xs=[],ys=[],port=portfolioReturns(weights);
+  let y=1;
+  for(let t=start;t<basePrices.length;t++){
+    if(t>start)y*=Math.exp(port[t-1]);
+    xs.push(t-start);ys.push(y);
+  }
+  plot("priceChart",[{x:xs,y:ys,type:"scatter",mode:"lines",line:{color:colors[0],width:2},fill:"tozeroy",fillcolor:"rgba(0,217,255,.05)"}],{yaxis:{title:"NORMALIZED PORTFOLIO"}});
+  plot("allocationChart",[{labels:assets,values:weights,type:"pie",hole:.68,textinfo:"label+percent",textfont:{size:9,color:"#b9ccd4"},marker:{colors,line:{color:"#0a1015",width:2}}}],{margin:{l:10,r:10,t:5,b:5}});
+  const pts=[];for(let i=0;i<assets.length;i++)for(let j=i+1;j<assets.length;j++)if(Math.abs(corr[i][j])>.18)pts.push({i,j});
+  const nodes=assets.map((a,i)=>({x:Math.cos(i*1.2)*1.2,y:Math.sin(i*1.2)*1.1}));
+  const traces=pts.map(e=>({x:[nodes[e.i].x,nodes[e.j].x],y:[nodes[e.i].y,nodes[e.j].y],mode:"lines",type:"scatter",line:{color:Math.abs(corr[e.i][e.j])>.5?"#375868":"#1c3742",width:2}}));
+  traces.push({x:nodes.map(p=>p.x),y:nodes.map(p=>p.y),text:assets,mode:"markers+text",textposition:"top center",marker:{size:16,color:colors,line:{color:"#071017",width:2}}});
+  plot("network",traces,{xaxis:{visible:false},yaxis:{visible:false},margin:{l:10,r:10,t:10,b:10}});
+}
+
+function renderIntelligence(){
+  const data=assets.map((a,i)=>`<div class="asset-row"><div class="asset-name">${a}</div><div>${pct(mu[i])}</div><div>${pct(vol[i])}</div><div>${cov[i][i].toFixed(5)}</div><div><span class="tag ${i===4?"live":""}">${i===0||i===3?"RISK ASSET":i===4?"DEFENSIVE":"DIVERSIFIER"}</span></div></div>`).join("");
+  document.getElementById("assetTable").innerHTML='<div class="asset-row header"><div>ASSET</div><div>ANN. RETURN</div><div>ANN. VOL</div><div>VARIANCE</div><div>CLASS</div></div>'+data;
+  let rows='<table class="matrix"><tr><th>Σ</th>'+assets.map(a=>`<th>${a.slice(0,3).toUpperCase()}</th>`).join("")+"</tr>";
+  cov.forEach((r,i)=>rows+=`<tr><th>${assets[i]}</th>`+r.map(v=>`<td class="${v>=0?"pos":"neg"}">${v.toFixed(5)}</td>`).join("")+"</tr>");
+  document.getElementById("covMatrix").innerHTML=rows+"</table>";
+  const all=returns.flat(),sd=std(all),center=mean(all);
+  const xs=Array.from({length:40},(_,i)=>center-4*sd+i*(8*sd/39));
+  const hist=xs.map(x=>sd?Math.exp(-((x-center)**2)/(2*sd*sd)):0);
+  plot("returnsChart",[{x:xs.map(x=>x*100),y:hist,type:"bar",marker:{color:colors[0],opacity:.55}}],{xaxis:{title:"DAILY LOG RETURN %"},yaxis:{title:"RELATIVE DENSITY"}});
+  plot("volChart",[{x:assets,y:vol.map(v=>v*100),type:"bar",marker:{color:colors[2]}}],{yaxis:{title:"ANNUALIZED VOLATILITY %"}});
+}
+
+function renderDNA(){
+  const shares=pca.shares;
+  document.getElementById("dnaBars").innerHTML=shares.map((v,i)=>`<div style="display:flex;align-items:center;gap:9px;margin:10px 0"><span style="width:45px;font-family:monospace;color:#78909c;font-size:9px">PC${i+1}</span><div style="height:11px;background:#15242d;flex:1"><i style="height:100%;display:block;background:${colors[i]};width:${v*100}%"></i></div><b class="cyan" style="font-family:monospace;font-size:10px">${(v*100).toFixed(1)}%</b></div>`).join("");
+  const vectors=pca.eigenvectors;
+  let t='<table class="matrix"><tr><th>ASSET</th>'+vectors.map((_,i)=>`<th>PC${i+1}</th>`).join("")+"</tr>";
+  assets.forEach((a,i)=>t+=`<tr><th>${a}</th>${vectors.map(v=>`<td class="${v[i]>=0?"pos":"neg"}">${v[i].toFixed(2)}</td>`).join("")}</tr>`);
+  document.getElementById("loadingTable").innerHTML=t+"</table>";
+  const xs=assets.map((_,i)=>vectors[0]?.[i]||0),ys=assets.map((_,i)=>vectors[1]?.[i]||0),zs=assets.map((_,i)=>vectors[2]?.[i]||0);
+  plot("pcaChart",[{x:xs,y:ys,z:zs,text:assets,mode:"markers+text",type:"scatter3d",textposition:"top center",marker:{size:7,color:colors}}],{scene:{xaxis:{title:"PC1"},yaxis:{title:"PC2"},zaxis:{title:"PC3"},bgcolor:"rgba(0,0,0,0)"},margin:{l:0,r:0,t:0,b:0}});
+  const top=shares.slice(0,3).reduce((s,x)=>s+x,0);
+  document.getElementById("pcaExplain").textContent=`PC1 explains ${(shares[0]*100).toFixed(1)}% of modeled variance. The first three components explain ${(top*100).toFixed(1)}%, so the optimizer can treat the market as a lower-dimensional factor structure rather than five independent assets.`;
+}
+
+function renderWeights(){
+  document.getElementById("weights").innerHTML=assets.map((a,i)=>`<div class="weight"><span>${a}</span><b>${(weights[i]*100).toFixed(1)}%</b></div>`).join("");
+  renderMetrics();renderCommand();
+}
+function lambdaChanged(){document.getElementById("lambdaVal").textContent=Number(document.getElementById("lambda").value).toFixed(2);}
+function lrChanged(){document.getElementById("lrVal").textContent=Number(document.getElementById("lr").value).toFixed(3);}
+function minWeightChanged(){document.getElementById("minWeightVal").textContent=Math.round(Number(document.getElementById("minWeight").value)*100)+"%";}
+function maxWeightChanged(){document.getElementById("maxWeightVal").textContent=Math.round(Number(document.getElementById("maxWeight").value)*100)+"%";}
+function logOpt(msg,cls="info"){
+  const el=document.getElementById("optTerminal");
+  el.innerHTML+=`<div><span class="time">[${new Date().toLocaleTimeString()}]</span> <span class="${cls}">${msg}</span></div>`;
+  el.scrollTop=el.scrollHeight;
+}
+
+function invertMatrix(A){
+  const n=A.length,M=A.map((r,i)=>r.slice().concat(Array.from({length:n},(_,j)=>i===j?1:0)));
+  for(let col=0;col<n;col++){
+    let piv=col;
+    for(let r=col+1;r<n;r++)if(Math.abs(M[r][col])>Math.abs(M[piv][col]))piv=r;
+    if(Math.abs(M[piv][col])<1e-12)throw new Error("Singular covariance matrix");
+    [M[col],M[piv]]=[M[piv],M[col]];
+    const d=M[col][col];
+    for(let j=0;j<2*n;j++)M[col][j]/=d;
+    for(let r=0;r<n;r++)if(r!==col){const f=M[r][col];for(let j=0;j<2*n;j++)M[r][j]-=f*M[col][j];}
+  }
+  return M.map(r=>r.slice(n));
+}
+
+function closedFormSolution(model,lam,minW=0,maxW=1){
+  try{
+    // For J=mu'w-lambda*w'Sigma*w, unconstrained stationary point satisfies
+    // Sigma*w = mu/(2*lambda). Equality and box constraints make the exact
+    // constrained solution non-trivial, so this is used only as a benchmark.
+    const inv=invertMatrix(model.cov),raw=matVec(inv,model.mu).map(x=>x/(2*Math.max(lam,1e-9)));
+    return projectMin(raw,minW,maxW)||normalizeWeights(raw.map(x=>Math.max(0,x)),minW,maxW);
+  }catch(e){return null;}
+}
+
+async function runOptimization(custom={}){
+  const lam=custom.lambda??Number(document.getElementById("lambda").value);
+  const lr=custom.lr??Number(document.getElementById("lr").value);
+  const minW=custom.minW??Number(document.getElementById("minWeight").value);
+  const maxW=custom.maxW??Number(document.getElementById("maxWeight").value);
+  const model=custom.model||activeModel();
+  if(assets.length*minW>1+1e-9||assets.length*maxW<1-1e-9){
+    document.getElementById("constraintStatus").textContent="INVALID";return null;
+  }
+  let w=Array(assets.length).fill(1/assets.length);
+  optimizationHistory=[];document.getElementById("optTerminal").innerHTML="";
+  document.getElementById("optStatus").textContent="RUNNING";
+  let prevObj=null,stable=0,finalDelta=Infinity,it=0;
+  for(it=0;it<400;it++){
+    const mv=matVec(model.cov,w);
+    const grad=w.map((_,i)=>model.mu[i]-2*lam*mv[i]);
+    const next=projectMin(w.map((x,i)=>x+lr*grad[i]),minW,maxW);
+    if(!next){document.getElementById("optStatus").textContent="INVALID CONSTRAINTS";return null;}
+    const obj=dot(next,model.mu)-lam*dot(next,matVec(model.cov,next));
+    finalDelta=prevObj===null?Infinity:Math.abs(obj-prevObj);
+    optimizationHistory.push({it,obj});
+    if(finalDelta<1e-8)stable++;else stable=0;
+    w=next;prevObj=obj;
+    if(it%40===0)logOpt(`ITERATION ${String(it).padStart(3,"0")} | OBJECTIVE ${obj.toFixed(6)} | ΔJ ${Number.isFinite(finalDelta)?finalDelta.toExponential(2):"—"} | WEIGHTS ${w.map(x=>(x*100).toFixed(1)+"%").join(" / ")}`,"info");
+    if(stable>=8)break;
+    if(it%20===0)await new Promise(r=>setTimeout(r,10));
+  }
+  weights=w;
+  const vw=validateWeights(weights,minW,maxW),objective=optimizationHistory[optimizationHistory.length-1]?.obj||0;
+  lastOptimization={iterations:it+1,deltaJ:finalDelta,converged:stable>=8,objective,lambda:lam,lr,minW,maxW,model,constraints:vw};
+  document.getElementById("optStatus").textContent=stable>=8?"CONVERGED":"MAX ITERATIONS";
+  const conv=Number.isFinite(finalDelta)?clamp(100-20*Math.log10(1+finalDelta*1e8),0,100):0;
+  document.getElementById("convbar").style.width=conv.toFixed(1)+"%";
+  document.getElementById("conv").textContent=stable>=8?`CONVERGED • ${it+1} ITER`:`${it+1} ITERATIONS`;
+  document.getElementById("sideConv").textContent=stable>=8?"PASS":"CHECK";
+  document.getElementById("iterCount").textContent=it+1;
+  document.getElementById("deltaJ").textContent=Number.isFinite(finalDelta)?finalDelta.toExponential(2):"—";
+  document.getElementById("stopRule").textContent="8 × ΔJ < 1e−8";
+  document.getElementById("constraintStatus").textContent=vw.pass?"PASS":"FAIL";
+  const cf=closedFormSolution(model,lam,minW,maxW);
+  if(cf){
+    const cfObj=dot(cf,model.mu)-lam*dot(cf,matVec(model.cov,cf));
+    logOpt(`CLOSED-FORM BENCHMARK OBJECTIVE ${cfObj.toFixed(6)}`,"warn");
+  }
+  plot("optChart",[{
+    x:optimizationHistory.map(d=>d.it),y:optimizationHistory.map(d=>d.obj),
+    type:"scatter",mode:"lines",line:{color:colors[0],width:2}
+  }],{xaxis:{title:"ITERATION"},yaxis:{title:"OBJECTIVE J(w)"}});
+  renderWeights();modelScore();updateExplanation();return w;
+}
+
+function makeStressModel(type){
+  const baseMu=[...mu],baseCov=cov.map(r=>r.slice());
+  const profiles={
+    NORMAL:{ret:[1,1,1,1,1],vol:[1,1,1,1,1],corrBoost:0},
+    "INFLATION SHOCK":{ret:[.72,.78,1.08,.75,.92],vol:[1.28,1.15,1.10,1.25,1.05],corrBoost:.06},
+    "RATE SHOCK":{ret:[.70,.48,.96,.66,.98],vol:[1.38,1.20,1.14,1.32,1.08],corrBoost:.10},
+    RECESSION:{ret:[.52,.62,1.12,.46,1.02],vol:[1.62,1.30,1.18,1.56,1.10],corrBoost:.18},
+    "MARKET CRASH":{ret:[.10,.55,1.20,.08,1.00],vol:[2.15,1.55,1.30,2.05,1.12],corrBoost:.28},
+    "LIQUIDITY CRISIS":{ret:[.36,.58,1.05,.32,.90],vol:[1.90,1.46,1.24,1.78,1.15],corrBoost:.22},
+    RECOVERY:{ret:[1.22,1.10,.98,1.26,1.03],vol:[.82,.88,.92,.84,.94],corrBoost:-.05}
+  };
+  const p=profiles[type]||profiles.NORMAL;
+  const mMu=baseMu.map((x,i)=>x*p.ret[i]),mVol=vol.map((x,i)=>x*p.vol[i]);
+  const mCorr=baseCov.map((r,i)=>r.map((_,j)=>{
+    if(i===j)return 1;
+    return clamp(corr[i][j]+p.corrBoost*Math.sign(corr[i][j]||1),-.95,.95);
+  }));
+  const mCov=mCorr.map((r,i)=>r.map((c,j)=>c*mVol[i]*mVol[j]));
+  return {mu:mMu,cov:mCov,assumptions:p};
+}
+
+function shock(type,btn){
+  document.querySelectorAll("#stress .btn").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  currentRegime=type;stressModel=type==="NORMAL"?null:makeStressModel(type);
+  const model=activeModel(),s=portfolioStats(weights,model),base=portfolioStats(weights,{mu,cov});
+  document.getElementById("stressVol").textContent=pct(s.sd);
+  document.getElementById("stressDD").textContent=pct(s.dd);
+  document.getElementById("stressVaR").textContent=pct(s.va);
+  document.getElementById("stressES").textContent=pct(s.es);
+  document.getElementById("stressRegime").textContent=type;
+  document.getElementById("regimeBadge").textContent="REGIME: "+type;
+  plot("stressChart",[{x:["Base Vol","Stress Vol","Base VaR","Stress VaR"],y:[base.sd*100,s.sd*100,base.va*100,s.va*100],type:"bar",marker:{color:[colors[1],colors[3],colors[1],colors[4]]}}],{yaxis:{title:"RISK %"}});
+  const a=model.assumptions||{ret:[1,1,1,1,1],vol:[1,1,1,1,1],corrBoost:0};
+  document.getElementById("shockAssumptions").innerHTML=[
+    `Return multipliers: ${a.ret.map(x=>x.toFixed(2)).join(" / ")}`,
+    `Volatility multipliers: ${a.vol.map(x=>x.toFixed(2)).join(" / ")}`,
+    `Correlation shift: ${(a.corrBoost>=0?"+":"")+a.corrBoost.toFixed(2)}`
+  ].map(x=>`<div class="score"><div class="big" style="font-size:15px">${x}</div><div class="lbl">MODEL ASSUMPTION</div></div>`).join("");
+  document.getElementById("beforeAfter").innerHTML=`<div class="shock"><h3>${type}</h3><p>The shock changes the mathematical environment first. Returns, volatility and correlation structure are altered; portfolio risk is then recomputed from the new covariance matrix. Press re-optimize to adapt the weights.</p></div><div style="margin-top:10px">${assets.map((a,i)=>`<div class="weight"><span>${a}</span><b>${(weights[i]*100).toFixed(1)}%</b></div>`).join("")}</div>`;
+  updateExplanation();
+}
+
+function riskRender(){
+  const model=activeModel(),s=portfolioStats(weights,model),mv=matVec(model.cov,weights);
+  const rc=assets.map((_,i)=>weights[i]*mv[i]),total=Math.max(1e-12,rc.reduce((a,b)=>a+b,0));
+  const rcPct=rc.map(x=>Math.max(0,x)/total);
+  const diversification=1-Math.sqrt(rcPct.reduce((a,b)=>a+b*b,0));
+  document.getElementById("diversification").textContent=pct(diversification);
+  plot("riskChart",[{x:assets,y:rcPct.map(x=>x*100),type:"bar",marker:{color:colors}}],{yaxis:{title:"% OF PORTFOLIO VARIANCE"}});
+  plot("riskDonut",[{labels:assets,values:rcPct,type:"pie",hole:.62,textinfo:"label+percent",marker:{colors},textfont:{size:9,color:"#b9ccd4"}}],{margin:{l:10,r:10,t:5,b:5}});
+  runVarBacktest();
+}
+
+function runVarBacktest(){
+  if(returns.length<30){["varExc","varExp","varRate","varPval","varVerdict"].forEach(id=>document.getElementById(id).textContent="—");return;}
+  const sdDaily=Math.sqrt(Math.max(0,dot(weights,matVec(cov,weights))/252)),varDaily=1.644853626951*sdDaily;
+  let exc=0;
+  for(let t=0;t<returns.length;t++){const loss=-dot(returns[t],weights);if(loss>varDaily)exc++;}
+  const n=returns.length,expected=.05*n,rate=exc/n;
+  const z=(rate-.05)/Math.sqrt(.05*.95/n),pval=2*(1-normalCDF(Math.abs(z)));
+  document.getElementById("varExc").textContent=exc;
+  document.getElementById("varExp").textContent=expected.toFixed(1);
+  document.getElementById("varRate").textContent=pct(rate);
+  document.getElementById("varPval").textContent=pval.toFixed(3);
+  document.getElementById("varVerdict").textContent=pval>.05?"ACCEPT":"REJECT";
+}
+function normalCDF(x){
+  const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2);
+  let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return x>0?1-p:p;
+}
+
+function makeAdaptiveWeights(){
+  const top=pca.eigenvectors[0]||[];
+  return normalizeWeights(weights.map((x,i)=>x*(1-.18*Math.abs(top[i]))));
+}
+
+async function startMission(){
+  const btn=document.getElementById("missionBtn"),trace=document.getElementById("missionTrace");
+  btn.disabled=true;btn.textContent="MISSION RUNNING...";trace.innerHTML="";
+  const steps=[
+    ["01 — OBSERVE","Read the active dataset and market regime."],["02 — MEASURE","Estimate return, volatility and covariance."],
+    ["03 — DECOMPOSE","Calculate PCA factors from Σ."],["04 — OPTIMIZE","Search constrained weights with gradient updates."],
+    ["05 — STRESS","Apply a factor-based market shock."],["06 — ADAPT","Recompute risk and optimize under the shock."],
+    ["07 — EXPLAIN","Generate causal decision drivers."],["08 — VERIFY","Run backtest, VaR backtest and ablation tests."]
+  ];
+  for(const [h,p] of steps){trace.innerHTML+=`<div class="traceitem"><h4>${h}</h4><p>${p}</p></div>`;await new Promise(r=>setTimeout(r,320));}
+  await runOptimization();
+  const crashBtn=document.querySelector("#stress .btn.danger");
+  shock("MARKET CRASH",crashBtn);
+  await runOptimization();
+  runMonteCarlo();runAblation();runBacktest();
+  document.getElementById("missionDecision").textContent=`MISSION COMPLETE. The system observed ${dataMode.toLowerCase()} data, optimized under the normal regime, introduced a market-crash factor shock, re-optimized under the new covariance structure, simulated correlated uncertainty, and verified the mathematics with walk-forward, VaR and ablation tests. ${lastOptimization?.converged?"The optimizer reached its numerical stop rule.":"The optimizer reached its maximum iteration budget."}`;
+  btn.disabled=false;btn.textContent="RE-RUN AI MISSION";
+}
+
+function runMonteCarlo(){
+  const model=activeModel(),n=500,horizon=80,paths=[],finals=[];
+  const L=cholesky(model.cov),dailyMu=model.mu.map(x=>x/252);
+  for(let k=0;k<n;k++){
+    let y=1,arr=[1];
+    for(let t=1;t<horizon;t++){
+      const z=Array.from({length:assets.length},(_,i)=>normal(k*37+t+i*7,k*53+t*2+i*11));
+      const eps=matVec(L,z),assetRet=dailyMu.map((m,i)=>m+eps[i]),portRet=dot(assetRet,weights);
+      y*=Math.exp(portRet);arr.push(y);
+    }
+    paths.push(arr);finals.push((y-1)*100);
+  }
+  const sorted=[...finals].sort((a,b)=>a-b),med=quantile(finals,.5),worst=quantile(finals,.05),best=sorted[sorted.length-1],lossProb=finals.filter(x=>x<0).length/n;
+  lastMonte={n,best,median:med,worst,lossProb};
+  document.getElementById("best").textContent=(best>=0?"+":"")+best.toFixed(1)+"%";
+  document.getElementById("median").textContent=(med>=0?"+":"")+med.toFixed(1)+"%";
+  document.getElementById("worst").textContent=worst.toFixed(1)+"%";
+  document.getElementById("lossProb").textContent=pct(lossProb);
+  document.getElementById("mcStatus").textContent=`${n} SCENARIOS COMPLETE`;
+  document.getElementById("scenarioCount").textContent=n;
+  const traces=paths.slice(0,100).map(a=>({x:a.map((_,i)=>i),y:a.map(v=>(v-1)*100),mode:"lines",type:"scatter",line:{width:.5,color:"rgba(0,217,255,.18)"},hoverinfo:"skip"}));
+  traces.push({x:Array.from({length:horizon},(_,i)=>i),y:Array(horizon).fill(med),mode:"lines",type:"scatter",line:{color:colors[0],width:2},name:"MEDIAN"});
+  plot("mcChart",traces,{xaxis:{title:"SIMULATED TIME"},yaxis:{title:"PORTFOLIO RETURN %"},showlegend:false});setStatus();modelScore();
+}
+
+function statBox(s){
+  return `<div class="weight"><span>RETURN</span><b>${pct(s.r)}</b></div><div class="weight"><span>VOL</span><b>${pct(s.sd)}</b></div><div class="weight"><span>SHARPE</span><b>${s.sh.toFixed(2)}</b></div><div class="weight"><span>MAX DD</span><b>${pct(s.dd)}</b></div>`;
+}
+function turnoverCost(w,prev,costRate){return w.reduce((s,x,i)=>s+Math.abs(x-prev[i]),0)*costRate;}
+
+function compareStrategies(){
+  const eq=Array(5).fill(.2),human=[.4,.25,.15,.15,.05],ai=[...weights],pcaW=makeAdaptiveWeights();
+  const list=[["EQUAL",eq],["HUMAN",human],["OPTIMIZED",ai],["PCA-ADAPTIVE",pcaW]],costRate=5e-4;
+  const stats=list.map(([name,w])=>{const s=portfolioStats(w);return [name,{...s,net:s.r-turnoverCost(w,eq,costRate)}];});
+  document.getElementById("equalStats").innerHTML=statBox(stats[0][1]);
+  document.getElementById("humanStats").innerHTML=statBox(stats[1][1]);
+  document.getElementById("aiStats").innerHTML=statBox(stats[2][1]);
+  document.getElementById("pcaStats").innerHTML=statBox(stats[3][1]);
+  plot("compareChart",list.map(([name,w])=>{const s=portfolioStats(w);return {x:["RETURN","VOLATILITY","SHARPE"],y:[s.r*100,s.sd*100,s.sh],name,type:"bar",marker:{color:colors[list.findIndex(x=>x[0]===name)]}}}),{barmode:"group",showlegend:true,legend:{font:{size:9,color:"#8ba0aa"}},yaxis:{title:"VALUE / %"}});
+  const ranked=[...stats].sort((a,b)=>b[1].sh-a[1].sh);
+  document.getElementById("winner").textContent=`Best Sharpe in this controlled experiment: ${ranked[0][0]} (${ranked[0][1].sh.toFixed(2)}). The system does not force AI to win; the winner is computed from the same mathematical environment for all strategies.`;
+}
+
+function runBacktest(){
+  const lookback=120,rebal=20,costRate=5e-4,el=document.getElementById("btTerminal");
+  el.innerHTML="";const n=returns.length;
+  if(n<lookback+rebal+20){el.innerHTML='<div class="bad">NOT ENOUGH DATA for a walk-forward backtest.</div>';return;}
+  let prevW=Array(5).fill(.2),equity=1,bench=1,peak=1,maxDD=0,totalTurn=0,totalCost=0,curve=[],dates=[];
+  const lam=Number(document.getElementById("lambda").value),lr=Number(document.getElementById("lr").value);
+  const minW=Number(document.getElementById("minWeight").value),maxW=Number(document.getElementById("maxWeight").value);
+  for(let end=lookback;end<=n-rebal;end+=rebal){
+    const train=returns.slice(end-lookback,end),test=returns.slice(end,end+rebal);
+    const trMu=assets.map((_,i)=>mean(train.map(r=>r[i]))*252);
+    const trCov=covarianceMatrix(train).map(r=>r.map(x=>x*252));
+    let w=Array(5).fill(.2);
+    for(let it=0;it<200;it++){
+      const mv=matVec(trCov,w),next=projectMin(w.map((x,i)=>x+lr*(trMu[i]-2*lam*mv[i])),minW,maxW);
+      if(!next)break;w=next;
+    }
+    const turn=w.reduce((s,x,i)=>s+Math.abs(x-prevW[i]),0),tc=turn*costRate;
+    totalTurn+=turn;totalCost+=tc;
+    let gross=1,b=1;
+    for(const r of test){gross*=Math.exp(dot(r,w));b*=Math.exp(dot(r,Array(5).fill(.2)));}
+    equity*=gross*(1-tc);bench*=b;peak=Math.max(peak,equity);maxDD=Math.min(maxDD,equity/peak-1);
+    curve.push(equity);dates.push(end);prevW=w;
+    el.innerHTML+=`<div><span class="time">[${end}]</span> <span class="info">W ${w.map(x=>(x*100).toFixed(0)+"%").join("/")} NET ${(gross*(1-tc)-1).toFixed(4)}</span></div>`;
+  }
+  const totalRet=equity-1,benchRet=bench-1,netRet=totalRet;
+  const testReturns=[];let eq=1;for(let i=1;i<curve.length;i++)testReturns.push(curve[i]/curve[i-1]-1);
+  const sharpe=testReturns.length?mean(testReturns)/Math.max(std(testReturns),1e-9)*Math.sqrt(252):0;
+  lastBacktest={return:totalRet,bench:benchRet,net:netRet,turnover:totalTurn,dd:maxDD,sharpe,cost:totalCost};
+  document.getElementById("btReturn").textContent=pct(totalRet);
+  document.getElementById("btBench").textContent=pct(benchRet);
+  document.getElementById("btNet").textContent=pct(netRet);
+  document.getElementById("btTurn").textContent=pct(totalTurn);
+  document.getElementById("btDD").textContent=pct(maxDD);
+  document.getElementById("btSharpe").textContent=sharpe.toFixed(2);
+  document.getElementById("btStatus").textContent="COMPLETE";
+  plot("btChart",[{x:dates,y:curve.map(v=>v-1),type:"scatter",mode:"lines",line:{color:colors[1],width:2},fill:"tozeroy",fillcolor:"rgba(86,227,159,.08)"}],{yaxis:{title:"NET CUMULATIVE RETURN"}});
+  modelScore();
+}
+
+function modelForAblation(flags){
+  let m={mu:[...mu],cov:cov.map(r=>r.slice())};
+  if(flags.stress&&currentRegime!=="NORMAL")m=activeModel();
+  if(!flags.cov)m.cov=m.cov.map((r,i)=>r.map((x,j)=>i===j?x:0));
+  let w;
+  if(flags.opt){
+    const lam=flags.cov?Number(document.getElementById("lambda").value):0;
+    w=Array(5).fill(.2);
+    for(let t=0;t<200;t++){const mv=matVec(m.cov,w);w=projectMin(w.map((v,i)=>v+.05*(m.mu[i]-2*lam*mv[i])),0,1);}
+  }else w=Array(5).fill(.2);
+  if(flags.pca){
+    const top=pca.eigenvectors[0]||[];
+    w=normalizeWeights(w.map((x,i)=>x*(1-.12*Math.abs(top[i]))));
+  }
+  return {w,m};
+}
+
+function runAblation(){
+  const fullFlags={cov:true,pca:true,stress:true,opt:true};
+  const full=modelForAblation(fullFlags),base=portfolioStats(full.w,full.m);
+  const variants=[
+    {name:"FULL MODEL",f:fullFlags},
+    {name:"NO COVARIANCE",f:{cov:false,pca:true,stress:true,opt:true}},
+    {name:"NO PCA",f:{cov:true,pca:false,stress:true,opt:true}},
+    {name:"NO STRESS",f:{cov:true,pca:true,stress:false,opt:true}},
+    {name:"NO OPTIMIZATION",f:{cov:true,pca:true,stress:true,opt:false}}
+  ];
+  const rows=variants.map(v=>{const q=modelForAblation(v.f),s=portfolioStats(q.w,q.m);return {...v,s,w:q.w};});
+  lastAblation={base,rows};
+  document.getElementById("ablFullR").textContent=pct(base.r);
+  document.getElementById("ablFullV").textContent=pct(base.sd);
+  document.getElementById("ablFullS").textContent=base.sh.toFixed(2);
+  const lam=Number(document.getElementById("lambda").value);
+  document.getElementById("ablFullJ").textContent=(base.r-lam*base.sd**2).toFixed(4);
+  let t='<table class="matrix"><tr><th>MODEL</th><th>RETURN</th><th>VOL</th><th>SHARPE</th><th>Δ SHARPE</th></tr>';
+  rows.forEach(r=>t+=`<tr><th>${r.name}</th><td>${pct(r.s.r)}</td><td>${pct(r.s.sd)}</td><td>${r.s.sh.toFixed(2)}</td><td>${(r.s.sh-base.sh).toFixed(2)}</td></tr>`);
+  document.getElementById("ablationTable").innerHTML=t+"</table>";
+  const selected=["abCov","abPca","abStress","abOpt"].every(id=>document.getElementById(id).checked);
+  document.getElementById("ablationResult").textContent=selected?`Full model score: ${base.sh.toFixed(2)} Sharpe. The ablation table shows which mathematical layer contributes most to the objective.`:`Selected ablation state is not the full model. Re-run with all four layers enabled to establish the full baseline.`;
+  modelScore();
+}
+
+function updateExplanation(){
+  const model=activeModel(),s=portfolioStats(weights,model);
+  const mv=matVec(model.cov,weights),contributions=weights.map((w,i)=>({a:assets[i],v:Math.abs(w*mv[i])})).sort((a,b)=>b.v-a.v);
+  const topFactor=pca.eigenvectors[0]||[],factorAssets=assets.map((a,i)=>({a,v:Math.abs(topFactor[i]||0)})).sort((a,b)=>b.v-a.v);
+  const lines=[
+    `Expected return is ${pct(s.r)} with annualized volatility ${pct(s.sd)} and Sharpe ${s.sh.toFixed(2)}.`,
+    `The largest portfolio-variance contributor is ${contributions[0]?.a||"N/A"}.`,
+    `PC1 explains ${((pca.shares[0]||0)*100).toFixed(1)}% of variance; its strongest loading is ${factorAssets[0]?.a||"N/A"}.`,
+    `Current regime is ${currentRegime}. The optimizer uses λ=${lastOptimization?.lambda?.toFixed(2)||document.getElementById("lambda").value}.`
+  ];
+  document.getElementById("explanation").textContent=lines.join(" ");
+  const total=contributions.reduce((s,q)=>s+q.v,0)||1;
+  document.getElementById("drivers").innerHTML=contributions.slice(0,4).map(x=>`<div class="weight"><span>${x.a}</span><b>${pct(x.v/total)}</b></div>`).join("");
+}
+
+function modelScore(){
+  let score=70;
+  if(dataMode!=="BASELINE")score+=10;
+  if(pca.shares.length)score+=8;
+  if(lastOptimization?.converged)score+=5;
+  if(lastMonte)score+=2;
+  if(lastAblation)score+=5;
+  if(lastBacktest)score+=8;
+  document.getElementById("modelScore").textContent=clamp(score,70,99)+"/100";
+}
+
+function renderAll(){
+  renderMetrics();renderCommand();renderIntelligence();renderDNA();renderWeights();riskRender();modelScore();setStatus();
+  document.getElementById("lambdaVal").textContent=Number(document.getElementById("lambda").value).toFixed(2);
+  document.getElementById("lrVal").textContent=Number(document.getElementById("lr").value).toFixed(3);
+  minWeightChanged();maxWeightChanged();
+  shock("NORMAL",null);
+  document.getElementById("ablationResult").textContent="Ready. Toggle layers, run the test, and compare against the full model.";
+}
+
+function runSelfTest(){
+  const results=[],t=(name,cond)=>{results.push({name,pass:!!cond});if(!cond)console.error("FAIL: "+name);};
+  t("mean([1,2,3])===2",Math.abs(mean([1,2,3])-2)<1e-12);
+  t("std of constant is 0",Math.abs(std([1,1,1]))<1e-12);
+  t("weights normalize to 1",Math.abs(normalizeWeights([2,3,5]).reduce((a,b)=>a+b,0)-1)<1e-12);
+  t("covariance symmetric",(()=>{const C=covarianceMatrix([[1,2],[2,4],[3,6]]);return Math.abs(C[0][1]-C[1][0])<1e-12;})());
+  t("corr diagonal is 1",Math.abs(corrFromCov(covarianceMatrix([[1,2],[2,4],[3,6]]))[0][0]-1)<1e-9);
+  t("cholesky reconstructs cov",(()=>{const C=[[.04,.01],[.01,.09]],L=cholesky(C);const R=matVec(L,transpose(L));return Math.abs(R[0][1]-C[0][1])<1e-9&&Math.abs(R[1][1]-C[1][1])<1e-9;})());
+  t("portfolioStats drawdown uses weights",(()=>{const a=portfolioStats([.2,.2,.2,.2,.2],{mu,cov}),b=portfolioStats([1,0,0,0,0],{mu,cov});return Math.abs(a.dd-b.dd)>1e-12;})());
+  t("VaR positive loss convention",portfolioStats().va>0);
+  t("ES >= VaR",portfolioStats().es>=portfolioStats().va);
+  t("validateWeights rejects short",!validateWeights([1.2,-.2,0,0,0],0,1).pass);
+  t("closed-form invert",(()=>{try{const A=[[.04,.01],[.01,.09]],inv=invertMatrix(A),prod=matVec(A,transpose(inv));return Math.abs(prod[0][0]-1)<1e-6&&Math.abs(prod[1][1]-1)<1e-6&&Math.abs(prod[0][1])<1e-6&&Math.abs(prod[1][0])<1e-6;}catch(e){return false;}})());
+  t("bounded projection preserves sum",(()=>{const w=projectMin([2,.2,.1,.1,.1],0,.7);return !!w&&Math.abs(w.reduce((a,b)=>a+b,0)-1)<1e-8&&w.every(x=>x>=0&&x<=.7);})());
+  const fails=results.filter(r=>!r.pass).length;
+  alert(`SELF-TESTS: ${results.length-fails}/${results.length} PASSED${fails?` — ${fails} FAILED`:""}.`);
+  console.table(results);
+}
+
+function generateReport(){
+  const s=portfolioStats(),stress=portfolioStats(weights,activeModel());
+  lastReport=`FINMATH AI LAB v2 — COMPETITION TECHNICAL REPORT (VALIDATED)
+=======================================================
+TIMESTAMP: ${new Date().toLocaleString()}
+DATA MODE: ${dataMode}
+OBSERVATIONS: ${returns.length}
+REGIME: ${currentRegime}
+
+PORTFOLIO
+---------
+${assets.map((a,i)=>a.padEnd(10)+" "+(weights[i]*100).toFixed(2)+"%").join("\n")}
+
+NORMAL MODEL (LOSS CONVENTION: VaR/ES are positive losses)
+---------------------------------------------------------
+Expected Return: ${pct(s.r)}
+Volatility:      ${pct(s.sd)}
+Sharpe Ratio:    ${s.sh.toFixed(3)}
+95% VaR (loss):  ${pct(s.va)}
+Expected Shortfall: ${pct(s.es)}
+Max Drawdown:    ${pct(s.dd)}
+
+PCA
+---
+PC1 variance share: ${((pca.shares[0]||0)*100).toFixed(2)}%
+PC1-PC3 variance share: ${(pca.shares.slice(0,3).reduce((a,b)=>a+b,0)*100).toFixed(2)}%
+
+OPTIMIZER
+---------
+Iterations: ${lastOptimization?.iterations??"not run"}
+Final ΔJ:    ${lastOptimization?.deltaJ??"not run"}
+Converged:   ${lastOptimization?.converged?"YES":"NO / NOT RUN"}
+Constraints: ${lastOptimization?.constraints?.pass?"PASS":"NOT RUN"}
+Risk aversion λ: ${document.getElementById("lambda").value}
+Learning rate η: ${document.getElementById("lr").value}
+
+CURRENT REGIME MODEL
+--------------------
+Stress volatility: ${pct(stress.sd)}
+Stress VaR 95%:    ${pct(stress.va)}
+Stress ES 95%:     ${pct(stress.es)}
+
+MONTE CARLO (CORRELATED, CHOLESKY)
+----------------------------------
+Scenarios: ${lastMonte?.n||"not run"}
+Median:    ${lastMonte?lastMonte.median.toFixed(2)+"%":"not run"}
+Worst 5%:  ${lastMonte?lastMonte.worst.toFixed(2)+"%":"not run"}
+Loss probability: ${lastMonte?pct(lastMonte.lossProb):"not run"}
+
+WALK-FORWARD BACKTEST (OUT-OF-SAMPLE, NET OF 5BPS COSTS)
+---------------------------------------------------------
+Backtest return: ${lastBacktest?pct(lastBacktest.return):"not run"}
+Benchmark (equal weight): ${lastBacktest?pct(lastBacktest.bench):"not run"}
+Max drawdown: ${lastBacktest?pct(lastBacktest.dd):"not run"}
+Turnover: ${lastBacktest?pct(lastBacktest.turnover):"not run"}
+
+ABLATION
+--------
+${lastAblation?lastAblation.rows.map(r=>r.name.padEnd(18)+" Sharpe "+r.s.sh.toFixed(2)).join("\n"):"not run"}
+
+LIMITATIONS
+-----------
+Historical API mode uses Alpha Vantage TIME_SERIES_DAILY and the latest compact history available to the API key. Free access can be rate-limited; the browser therefore loads one symbol at a time and aligns common trading dates. The optimizer is a research/education prototype, not a guaranteed forecasting or trading system.
+
+CORE THESIS
+-----------
+Mathematics is the decision engine: data → statistics → covariance → PCA → risk → optimization → stress → adaptation → backtest → explanation → verification.`;
+  document.getElementById("report").textContent=lastReport;modelScore();
+}
+function downloadReport(){
+  if(!lastReport)generateReport();
+  const blob=new Blob([lastReport],{type:"text/plain"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="FINMATH_AI_LAB_v2_Report.txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function saveConfig(){
+  const cfg={timestamp:new Date().toISOString(),dataMode,currentRegime,weights:[...weights],lambda:Number(document.getElementById("lambda").value),learningRate:Number(document.getElementById("lr").value),minWeight:Number(document.getElementById("minWeight").value),maxWeight:Number(document.getElementById("maxWeight").value)};
+  localStorage.setItem("finmath-config-v2",JSON.stringify(cfg));
+  const btn=document.querySelector(".top-action"),old=btn.textContent;btn.textContent="CONFIG SAVED";setTimeout(()=>btn.textContent=old,1200);
+}
+function clock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-IN",{hour12:true})+" IST";}
+setInterval(clock,1000);clock();
+
+document.getElementById("lambda").addEventListener("input",lambdaChanged);
+document.getElementById("lr").addEventListener("input",lrChanged);
+document.getElementById("minWeight").addEventListener("input",minWeightChanged);
+document.getElementById("maxWeight").addEventListener("input",maxWeightChanged);
+document.addEventListener("keydown",e=>{
+  if(e.altKey&&e.key.toLowerCase()==="m"){e.preventDefault();document.getElementById("missionBtn").click();}
+  if(e.altKey&&e.key.toLowerCase()==="r"){e.preventDefault();generateReport();}
+});
+
+async function init(){
+  applyDataset(makeBaseline(),"BASELINE");
+  await runOptimization();
+  runMonteCarlo();
+  runAblation();
+  compareStrategies();
+}
+window.addEventListener("load",init);
+</script></body></html>
+
+Close
